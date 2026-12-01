@@ -1,10 +1,14 @@
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Muss zur Version in pubspec.yaml passen.
 const String appVersion = '2.1.0';
+
+/// true nur im Web-Build für heilsarmee.de
+/// (`--dart-define=HEILSARMEE_WEB=true`, siehe docs/HEILSARMEE-WEB.md).
+/// Die Version auf GitHub Pages und die Apps bleiben davon unberührt.
+const bool heilsarmeeWeb = bool.fromEnvironment('HEILSARMEE_WEB');
 
 /// Web-Version auf heilsarmee.de: Impressum und Datenschutzerklärung der
 /// Heilsarmee in Deutschland (Verantwortliche Stelle für den Webserver).
@@ -29,7 +33,7 @@ class About {
                   style: TextStyle(color: Colors.black),
                   children:  <TextSpan>[
                     TextSpan(text: "Idee und Umsetzung - Matthias Lindner\n\n"),
-                    if (kIsWeb) ...[
+                    if (heilsarmeeWeb) ...[
                       TextSpan(text: "Impressum\n",
                         style: TextStyle(color: Colors.blue),
                         recognizer: new TapGestureRecognizer()

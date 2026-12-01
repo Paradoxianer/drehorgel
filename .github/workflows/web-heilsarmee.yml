@@ -23,10 +23,17 @@ jobs:
           --base-href /files/orgel-app/
           --no-web-resources-cdn
           --pwa-strategy=none
-      - name: Prüfen, dass keine Fremdserver eingebunden sind
+          --dart-define=HEILSARMEE_WEB=true
+      # main.dart.js und flutter.js enthalten die Google-Adressen immer als
+      # (ungenutzte) Standardwerte; entscheidend ist, dass CanvasKit und
+      # Schriften lokal liegen und index.html/Bootstrap nichts Fremdes laden.
+      - name: Prüfen, dass CanvasKit und Schriften lokal liegen
         run: |
-          if grep -rEl "gstatic\.com|googleapis\.com|fonts\.google" build/web --include='*.js' --include='*.html' --include='*.json'; then
-            echo "::error::Fremdserver-Verweise im Build gefunden"; exit 1
+          test -f build/web/canvaskit/canvaskit.wasm
+          test -f build/web/assets/fonts/fallback/Roboto-Regular.ttf
+          grep -q 'fontFallbackBaseUrl: "assets/fonts/fallback/"' build/web/flutter_bootstrap.js
+          if grep -El "https?://" build/web/index.html build/web/manifest.json; then
+            echo "::error::Externe Adresse in index.html/manifest.json"; exit 1
           fi
       - uses: actions/upload-artifact@v4
         with:

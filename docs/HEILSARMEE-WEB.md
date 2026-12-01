@@ -9,7 +9,7 @@ Artifact `orgel-app` entpacken und den Inhalt nach `/files/orgel-app/`
 hochladen. Lokal:
 
 ```sh
-flutter build web --release --base-href /files/orgel-app/ \
+flutter build web --release --base-href /files/orgel-app/ --dart-define=HEILSARMEE_WEB=true \
   --no-web-resources-cdn --pwa-strategy=none
 ```
 
