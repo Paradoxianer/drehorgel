@@ -11,6 +11,7 @@ hochladen. Lokal:
 ```sh
 flutter build web --release --base-href /files/orgel-app/ --dart-define=HEILSARMEE_WEB=true \
   --no-web-resources-cdn --pwa-strategy=none
+cp web/.htaccess build/web/   # Komprimierung, MIME-Typen, Browser-Cache (Apache)
 ```
 
 ## Datenschutz – was dafür geändert wurde

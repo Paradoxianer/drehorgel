@@ -24,6 +24,7 @@ jobs:
           --no-web-resources-cdn
           --pwa-strategy=none
           --dart-define=HEILSARMEE_WEB=true
+      - run: cp web/.htaccess build/web/.htaccess
       # main.dart.js und flutter.js enthalten die Google-Adressen immer als
       # (ungenutzte) Standardwerte; entscheidend ist, dass CanvasKit und
       # Schriften lokal liegen und index.html/Bootstrap nichts Fremdes laden.
