@@ -177,7 +177,9 @@ class _MyHomePageState extends State<MyHomePage> {
               name: 'drehorgel.png', mimeType: 'image/png')
         ],
         text: 'Ich habe für die Heilsarmee georgelt!\n'
-            ' - probiers auch mal! https://paradoxianer.github.io/drehorgel/',
+            // Die Heilsarmee-Version verweist auf sich selbst, alle anderen
+            // (App, GitHub Pages) auf die Projektseite.
+            ' - probiers auch mal! ${heilsarmeeWeb ? 'https://www.heilsarmee.de/files/orgel-app/' : 'https://paradoxianer.github.io/drehorgel/'}',
       ));
     } catch (e) {
       debugPrint('error: $e');

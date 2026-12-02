@@ -11,6 +11,7 @@
   Frame der App ausgeblendet wird; `.htaccess` für Komprimierung, richtige
   MIME-Typen und Browser-Cache.
 - Der Teilen-Text verlinkt auf die neue Webseite statt auf die alte Seite des Korps.
+  Die Web-Version auf heilsarmee.de verweist beim Teilen auf sich selbst.
 - Der Spenden-Dialog zieht sich auf Tablets nicht mehr über die ganze Breite.
 - Info-Dialog: Florian Walz wird für Design und Grafik genannt (mit Link), der tote Link bei Daniel Matzeit ist entfernt.
 
