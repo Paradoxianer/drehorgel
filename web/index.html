@@ -1,20 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-  -->
+  <!-- base href wird beim Build gesetzt (--base-href). -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="Drehorgeln für die Heilsarmee">
 
   <!-- iOS meta tags & icons -->
@@ -26,121 +19,56 @@
   <title>Drehorgel</title>
   <link rel="manifest" href="manifest.json">
 <style>
-    .loading {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 0;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      -ms-transform: translate(-50%, -50%);
-      transform: translate(-50%, -50%);
+    /* Startbild: erscheint sofort (nur HTML + ein Bild), während Flutter
+       im Hintergrund lädt. Wird beim ersten Frame der App ausgeblendet. */
+    html, body { margin: 0; height: 100%; background: #1d2a44; }
+    #splash {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      /* abgedunkelt, damit man die Knöpfe im Bild nicht für echte hält */
+      background: linear-gradient(rgba(20,28,48,.55), rgba(20,28,48,.55)),
+        #1d2a44 center / cover no-repeat url("splash/szene.jpg");
+      transition: opacity .5s ease;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    
-    .loader {
-      border: 16px solid #f3f3f3;
-      border-radius: 50%;
-      border: 15px solid ;
-      border-top: 16px solid blue;
-      border-right: 16px solid white;
-      border-bottom: 16px solid blue;
-      border-left: 16px solid white;
-      width: 120px;
-      height: 120px;
-      -webkit-animation: spin 2s linear infinite;
-      animation: spin 2s linear infinite;
+    @media (orientation: portrait) {
+      #splash { background-image: linear-gradient(rgba(20,28,48,.55), rgba(20,28,48,.55)), url("splash/hochformat.jpg"); }
     }
-    
-    @-webkit-keyframes spin {
-      0% {
-        -webkit-transform: rotate(0deg);
-      }
-      100% {
-        -webkit-transform: rotate(360deg);
-      }
+    #splash.weg { opacity: 0; pointer-events: none; }
+    #splash .box {
+      padding: 14px 22px; border-radius: 12px;
+      background: rgba(255,255,255,.92); color: #222; text-align: center;
+      box-shadow: 0 4px 18px rgba(0,0,0,.35); min-width: 220px;
     }
-    
-    @keyframes spin {
-      0% {
-        transform: rotate(0deg);
-      }
-      100% {
-        transform: rotate(360deg);
-      }
+    #splash .titel { font-weight: 700; font-size: 1.15rem; color: #c8102e; }
+    #splash .status { margin-top: 4px; font-size: .95rem; }
+    #splash .balken {
+      margin-top: 10px; height: 6px; border-radius: 3px; overflow: hidden;
+      background: #e6e0da;
+    }
+    #splash .balken div {
+      height: 100%; width: 40%; border-radius: 3px; background: #c8102e;
+      animation: laden 1.2s ease-in-out infinite;
+    }
+    @keyframes laden {
+      0% { transform: translateX(-100%); } 100% { transform: translateX(250%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #splash .balken div { animation: none; width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="loading">
-      <div class="loader"></div>
+  <div id="splash" role="status" aria-live="polite">
+    <div class="box">
+      <div class="titel">Drehorgel der Heilsarmee</div>
+      <div class="status" id="splash-status">Die Orgel wird aufgebaut …</div>
+      <div class="balken"><div></div></div>
     </div>
-  <!-- This script installs service_worker.js to provide PWA functionality to
-       application. For more information, see:
-       https://developers.google.com/web/fundamentals/primers/service-workers -->
-  <script>
-    var serviceWorkerVersion = null;
-    var scriptLoaded = false;
-    function loadMainDartJs() {
-      if (scriptLoaded) {
-        return;
-      }
-      scriptLoaded = true;
-      var scriptTag = document.createElement('script');
-      scriptTag.src = 'main.dart.js';
-      scriptTag.type = 'application/javascript';
-      document.body.append(scriptTag);
-    }
-
-    if ('serviceWorker' in navigator) {
-      // Service workers are supported. Use them.
-      window.addEventListener('load', function () {
-        // Wait for registration to finish before dropping the <script> tag.
-        // Otherwise, the browser will load the script multiple times,
-        // potentially different versions.
-        var serviceWorkerUrl = 'flutter_service_worker.js?v=' + serviceWorkerVersion;
-        navigator.serviceWorker.register(serviceWorkerUrl)
-          .then((reg) => {
-            function waitForActivation(serviceWorker) {
-              serviceWorker.addEventListener('statechange', () => {
-                if (serviceWorker.state == 'activated') {
-                  console.log('Installed new service worker.');
-                  loadMainDartJs();
-                }
-              });
-            }
-            if (!reg.active && (reg.installing || reg.waiting)) {
-              // No active web worker and we have installed or are installing
-              // one for the first time. Simply wait for it to activate.
-              waitForActivation(reg.installing ?? reg.waiting);
-            } else if (!reg.active.scriptURL.endsWith(serviceWorkerVersion)) {
-              // When the app updates the serviceWorkerVersion changes, so we
-              // need to ask the service worker to update.
-              console.log('New service worker available.');
-              reg.update();
-              waitForActivation(reg.installing);
-            } else {
-              // Existing service worker is still good.
-              console.log('Loading app from service worker.');
-              loadMainDartJs();
-            }
-          });
-
-        // If service worker doesn't succeed in a reasonable amount of time,
-        // fallback to plaint <script> tag.
-        setTimeout(() => {
-          if (!scriptLoaded) {
-            console.warn(
-              'Failed to load app from service worker. Falling back to plain <script> tag.',
-            );
-            loadMainDartJs();
-          }
-        }, 4000);
-      });
-    } else {
-      // Service workers not supported. Just drop the <script> tag.
-      loadMainDartJs();
-    }
-  </script>
+  </div>
+  <!-- Bewusst ohne Service Worker: Die Seite speichert nichts im Browser
+       des Besuchers (kein Cookie-/Speicher-Banner nötig). Build mit
+       --pwa-strategy=none --no-web-resources-cdn, siehe docs/HEILSARMEE-WEB.md -->
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

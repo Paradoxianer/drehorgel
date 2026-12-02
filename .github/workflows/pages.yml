@@ -29,7 +29,14 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter test
-      - run: flutter build web --release --base-href /drehorgel/app/
+      # Gleiches Start-Skript wie für heilsarmee.de (web/index.html lädt über
+      # flutter_bootstrap.js, CSP erlaubt nur den eigenen Host) -> CanvasKit
+      # und Schriften müssen mit auf die Seite.
+      - run: >
+          flutter build web --release
+          --base-href /drehorgel/app/
+          --no-web-resources-cdn
+          --pwa-strategy=none
       - name: Seite zusammenstellen
         run: |
           mkdir -p _site/app
