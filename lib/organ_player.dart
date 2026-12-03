@@ -203,8 +203,14 @@ class AudioOrganPlayer extends _BellowsPlayer {
   }
 
   Future<void> _load(OrganRoll roll) async {
-    _index = await RollIndex.load(roll);
+    final index = _index = await RollIndex.load(roll);
     await _player.setAsset(roll.mp3Asset);
+    // Im Browser meldet setAsset sich teils fertig, bevor die Länge der neuen
+    // Datei bekannt ist. Ein sofortiges seekTo würde dann auf die Länge der
+    // vorigen Rolle gekappt (springt z. B. ins falsche Lied).
+    await _player.durationStream
+        .firstWhere((d) => d != null && (d.inMilliseconds / 1000.0 - index.durationSec).abs() < 2)
+        .timeout(const Duration(seconds: 5), onTimeout: () => null);
     if (_playing) unawaited(_player.play());
   }
 
