@@ -320,9 +320,9 @@ ROLLS = [
                 ('ode_an_die_freude', 2), ('michael_row', 3)]),
     # Lieder der Heilsarmee, bewusst ohne Weihnachtslieder (die stehen auf der
     # Weihnachtsrolle). Nutzungsrechte laut Matthias Lindner geklärt.
-    # Geplant: O Meer voller Liebe (Gründerlied), 105, 194, 437 – MIDIs fehlen noch.
     dict(id='heilsarmee', title='Heilsarmeerolle',
-         items=[('storm_forts', 1)]),
+         items=[('ha158', 3), ('ha105', 4), ('ha194', 3), ('ha437', 3),
+                ('storm_forts', 1)]),
 ]
 SONG_GAP_BEATS = 2
 
@@ -342,6 +342,14 @@ MIDI_SONGS = [
          midi='458_mit_den_hirten.mid', verse_beats=25),
     dict(id='ha462', title='Es ist ein Ros entsprungen', number=462,
          midi='462_es_ist_ein_ros.mid', verse_beats=69),
+    dict(id='ha158', title='O Meer voller Liebe', number=158,
+         midi='158_o_meer_voller_liebe.mid', verse_beats=81.5),
+    dict(id='ha105', title='Möchtest du los sein vom Banne der Sünd?', number=105,
+         midi='105_moechtest_du_los_sein.mid', verse_beats=65.5),
+    dict(id='ha194', title='Brausen wild die Lebensstürme', number=194,
+         midi='194_brausen_wild.mid', verse_beats=65),
+    dict(id='ha437', title='Freud, freud, freud', number=437,
+         midi='437_freud_freud_freud.mid', verse_beats=128.5),
     # Englisches Original, gemeinfrei; Datei enthält eine Strophe ohne Vorspiel.
     dict(id='storm_forts', title='Storm the Forts of Darkness', number=None,
          midi='storm_the_forts_of_darkness.mid', verse_beats=127),

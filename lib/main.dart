@@ -62,7 +62,9 @@ class _MyHomePageState extends State<MyHomePage> {
   final ValueNotifier<RollEntry?> _jump = ValueNotifier(null);
   /// Was das Notenband gerade anzeigt.
   final ValueNotifier<RollEntry?> _shown = ValueNotifier(null);
-  late Future<void> _playerReady = _player.init(_roll);
+  late Future<void> _playerReady = _player.init(_roll).catchError((Object e) {
+    debugPrint('OrganPlayer init: $e');
+  });
 
   @override
   void dispose() {
@@ -77,6 +79,14 @@ class _MyHomePageState extends State<MyHomePage> {
     _playerReady.then((_) => _player.setTempo(tempo));
   }
 
+  /// Hängt [step] an die Player-Kette an. Ein Fehler darin darf die Kette
+  /// nicht dauerhaft blockieren (sonst ginge danach weder Kurbel noch Wechsel).
+  void _queue(Future<void> Function() step) {
+    _playerReady = _playerReady.then((_) => step()).catchError((Object e) {
+      debugPrint('OrganPlayer: $e');
+    });
+  }
+
   Future<void> _chooseRoll() async {
     final choice = await showRollChooser(context, _roll, _shown.value?.title);
     if (choice == null) return;
@@ -84,7 +94,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // Sofort zeigen, was gewählt wurde – nicht erst, wenn der Player nachzieht.
     _jump.value = choice.start ?? (await RollIndex.load(choice.roll)).entries.first;
     if (rollChanged) setState(() => _roll = choice.roll);
-    _playerReady = _playerReady.then((_) async {
+    _queue(() async {
       if (rollChanged) await _player.selectRoll(choice.roll);
       final start = choice.start;
       if (start != null) await _player.seekTo(start);

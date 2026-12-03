@@ -204,7 +204,15 @@ class AudioOrganPlayer extends _BellowsPlayer {
 
   Future<void> _load(OrganRoll roll) async {
     final index = _index = await RollIndex.load(roll);
-    await _player.setAsset(roll.mp3Asset);
+    if (kIsWeb) {
+      // Im Browser nicht setAsset: das lädt die ganze mp3 und reicht sie als
+      // Base64-data-URI (bei 15 Minuten > 7 MB Text) an das <audio>-Element –
+      // beim Rollenwechsel blieb das hängen. Eine normale URL streamt der
+      // Browser selbst (Range-Requests, sofort spielbereit).
+      await _player.setUrl(Uri.base.resolve('assets/${roll.mp3Asset}').toString());
+    } else {
+      await _player.setAsset(roll.mp3Asset);
+    }
     // Im Browser meldet setAsset sich teils fertig, bevor die Länge der neuen
     // Datei bekannt ist. Ein sofortiges seekTo würde dann auf die Länge der
     // vorigen Rolle gekappt (springt z. B. ins falsche Lied).

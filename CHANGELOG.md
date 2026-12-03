@@ -7,12 +7,15 @@
   Heilsarmee: Welch ein Jubel, welche Freude (456), Nun singet und seid froh (457),
   Mit den Hirten will ich gehen (458), Es ist ein Ros entsprungen (462)
 - Neue *Heilsarmeerolle* mit Liedern der Heilsarmee (ohne Weihnachtslieder):
-  Storm the Forts of Darkness
+  O Meer voller Liebe (158, Gründerlied), Möchtest du los sein vom Banne der Sünd? (105),
+  Brausen wild die Lebensstürme (194), Freud, freud, freud (437), Storm the Forts of Darkness
 - `tools/drehorgel_audio.py` liest jetzt MIDI-Dateien ein und erkennt Vorspiel und Strophen
   (`analyze`)
 - Eigene Webseite: https://paradoxianer.github.io/drehorgel/ (mit Web-Version)
 
 ### Geändert
+- Web-Version: Notenrollen werden als normale mp3-URL gestreamt statt als data-URI
+  geladen. Behebt, dass nach einem Rollenwechsel die alte Rolle weiterlief.
 - Web-Version: Startbild mit Ladeanzeige, das sofort erscheint und beim ersten
   Frame der App ausgeblendet wird; `.htaccess` für Komprimierung, richtige
   MIME-Typen und Browser-Cache.

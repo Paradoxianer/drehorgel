@@ -2,15 +2,106 @@
  "id": "heilsarmee",
  "title": "Heilsarmeerolle",
  "ppq": 480,
- "totalTicks": 61922,
- "durationSec": 64.502,
+ "totalTicks": 617049,
+ "durationSec": 758.411,
  "entries": [
+  {
+   "title": "O Meer voller Liebe",
+   "verse": 1,
+   "verses": 3,
+   "tick": 0,
+   "sec": 0.0
+  },
+  {
+   "title": "O Meer voller Liebe",
+   "verse": 2,
+   "verses": 3,
+   "tick": 48962,
+   "sec": 61.202
+  },
+  {
+   "title": "O Meer voller Liebe",
+   "verse": 3,
+   "verses": 3,
+   "tick": 88082,
+   "sec": 110.102
+  },
+  {
+   "title": "Möchtest du los sein vom Banne der Sünd?",
+   "verse": 1,
+   "verses": 4,
+   "tick": 128162,
+   "sec": 160.202
+  },
+  {
+   "title": "Möchtest du los sein vom Banne der Sünd?",
+   "verse": 2,
+   "verses": 4,
+   "tick": 167524,
+   "sec": 209.405
+  },
+  {
+   "title": "Möchtest du los sein vom Banne der Sünd?",
+   "verse": 3,
+   "verses": 4,
+   "tick": 198964,
+   "sec": 248.705
+  },
+  {
+   "title": "Möchtest du los sein vom Banne der Sünd?",
+   "verse": 4,
+   "verses": 4,
+   "tick": 230404,
+   "sec": 288.005
+  },
+  {
+   "title": "Brausen wild die Lebensstürme",
+   "verse": 1,
+   "verses": 3,
+   "tick": 262804,
+   "sec": 328.505
+  },
+  {
+   "title": "Brausen wild die Lebensstürme",
+   "verse": 2,
+   "verses": 3,
+   "tick": 298326,
+   "sec": 372.907
+  },
+  {
+   "title": "Brausen wild die Lebensstürme",
+   "verse": 3,
+   "verses": 3,
+   "tick": 329526,
+   "sec": 411.907
+  },
+  {
+   "title": "Freud, freud, freud",
+   "verse": 1,
+   "verses": 3,
+   "tick": 361686,
+   "sec": 452.107
+  },
+  {
+   "title": "Freud, freud, freud",
+   "verse": 2,
+   "verses": 3,
+   "tick": 430808,
+   "sec": 538.509
+  },
+  {
+   "title": "Freud, freud, freud",
+   "verse": 3,
+   "verses": 3,
+   "tick": 492488,
+   "sec": 615.609
+  },
   {
    "title": "Storm the Forts of Darkness",
    "verse": 1,
    "verses": 1,
-   "tick": 0,
-   "sec": 0.0
+   "tick": 555128,
+   "sec": 693.909
   }
  ]
 }
