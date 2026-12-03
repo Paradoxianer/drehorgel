@@ -23,6 +23,7 @@ class OrganRoll {
 const List<OrganRoll> rolls = [
   OrganRoll('weihnachten', 'Weihnachtsrolle'),
   OrganRoll('standard', 'Standardrolle'),
+  OrganRoll('heilsarmee', 'Heilsarmeerolle'),
 ];
 
 const String soundfontAsset = 'assets/soundfonts/drehorgel.sf2';

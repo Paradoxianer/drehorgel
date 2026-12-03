@@ -6,6 +6,7 @@
     python3 tools/drehorgel_audio.py midi        # assets/rolls/*.mid + *.json
     python3 tools/drehorgel_audio.py mp3         # assets/rolls/*.mp3 (Web)
     python3 tools/drehorgel_audio.py all
+    python3 tools/drehorgel_audio.py analyze tools/midi/heilsarmee/x.mid
 
 Klang: synthetische Orgelpfeife (Flöte mit etwas Obertönen, "Chiff" beim
 Einschwingen, leichtes Luftrauschen), zwei leicht gegeneinander verstimmte
@@ -315,8 +316,145 @@ ROLLS = [
     dict(id='standard', title='Standardrolle',
          items=[('amazing_grace', 3), ('when_the_saints', 3),
                 ('ode_an_die_freude', 2), ('michael_row', 3)]),
+    # Sätze aus dem Liederbuch der Heilsarmee (Nutzungsrechte laut Matthias Lindner geklärt)
+    dict(id='heilsarmee', title='Heilsarmeerolle',
+         items=[('ha456', 3), ('ha457', 4), ('ha458', 5), ('ha462', 3)]),
 ]
 SONG_GAP_BEATS = 2
+
+# --------------------------------------------------------------------------
+# Lieder aus MIDI-Dateien (vierstimmige Sätze, z. B. aus dem Liederbuch der
+# Heilsarmee). Aufbau der Dateien: kurzes Vorspiel, dann alle Strophen gleich
+# lang hintereinander. verse_beats = Länge einer Strophe in Vierteln – die
+# Vorschläge dafür liefert:  python3 tools/drehorgel_audio.py analyze <datei.mid>
+# --------------------------------------------------------------------------
+MIDI_DIR = 'tools/midi/heilsarmee'
+MIDI_SONGS = [
+    dict(id='ha456', title='Welch ein Jubel, welche Freude', number=456,
+         midi='456_welch_ein_jubel.mid', verse_beats=65.5),
+    dict(id='ha457', title='Nun singet und seid froh', number=457,
+         midi='457_nun_singet_und_seid_froh.mid', verse_beats=97),
+    dict(id='ha458', title='Mit den Hirten will ich gehen', number=458,
+         midi='458_mit_den_hirten.mid', verse_beats=25),
+    dict(id='ha462', title='Es ist ein Ros entsprungen', number=462,
+         midi='462_es_ist_ein_ros.mid', verse_beats=69),
+]
+
+
+def _read_vlq(d, i):
+    n = 0
+    while True:
+        b = d[i]
+        i += 1
+        n = (n << 7) | (b & 0x7F)
+        if b < 0x80:
+            return n, i
+
+
+def read_midi(path):
+    """Minimaler SMF-Leser.
+
+    -> dict(notes=[(beat, dauer_beats, key, vel)], bpm, meter, end_beats)
+    Alle Spuren/Kanäle werden zusammengelegt; maßgeblich ist das erste Tempo
+    ab dem ersten Ton (die Dateien setzen es teils erst nach einer Pause).
+    """
+    with open(path, 'rb') as f:
+        d = f.read()
+    if d[:4] != b'MThd':
+        raise ValueError('%s: keine MIDI-Datei' % path)
+    _, ntracks, ppq = struct.unpack('>HHH', d[8:14])
+    if ppq & 0x8000:
+        raise ValueError('%s: SMPTE-Zeitbasis wird nicht unterstützt' % path)
+    i = 14
+    notes, tempos, meters = [], [], []
+    end = 0
+    for _ in range(ntracks):
+        if d[i:i + 4] != b'MTrk':
+            raise ValueError('%s: Spur fehlerhaft' % path)
+        length = struct.unpack('>I', d[i + 4:i + 8])[0]
+        t = d[i + 8:i + 8 + length]
+        i += 8 + length
+        j = tick = 0
+        status = None
+        open_notes = {}
+        while j < len(t):
+            dt, j = _read_vlq(t, j)
+            tick += dt
+            b = t[j]
+            if b == 0xFF:
+                kind = t[j + 1]
+                ln, k = _read_vlq(t, j + 2)
+                data = t[k:k + ln]
+                j = k + ln
+                if kind == 0x51:
+                    tempos.append((tick, 60_000_000 / int.from_bytes(data, 'big')))
+                elif kind == 0x58:
+                    meters.append((tick, (data[0], 2 ** data[1])))
+                continue
+            if b in (0xF0, 0xF7):
+                ln, k = _read_vlq(t, j + 1)
+                j = k + ln
+                continue
+            if b & 0x80:
+                status = b
+                j += 1
+            kind, ch = status & 0xF0, status & 0x0F
+            size = 1 if kind in (0xC0, 0xD0) else 2
+            a = t[j:j + size]
+            j += size
+            if kind == 0x90 and a[1] > 0:
+                open_notes.setdefault((ch, a[0]), []).append((tick, a[1]))
+            elif kind in (0x80, 0x90):
+                started = open_notes.get((ch, a[0]))
+                if started:
+                    on, vel = started.pop(0)
+                    notes.append((on / ppq, (tick - on) / ppq, a[0], vel))
+        end = max(end, tick)
+    if not notes:
+        raise ValueError('%s: keine Töne' % path)
+    notes.sort()
+    first = notes[0][0] * ppq
+    later = [bpm for tk, bpm in sorted(tempos) if tk <= first] or [bpm for _, bpm in sorted(tempos)] or [120.0]
+    bpm = later[-1]
+    meter = sorted(meters)[0][1] if meters else (4, 4)
+    end_beats = max(end / ppq, max(n[0] + n[1] for n in notes))
+    return dict(notes=notes, bpm=bpm, meter=meter, end_beats=end_beats)
+
+
+def midi_song_parts(song):
+    """-> (vorspiel_beats, strophen_in_datei, midi-dict)"""
+    m = read_midi(os.path.join(ROOT, MIDI_DIR, song['midi']))
+    vb = song['verse_beats']
+    total = m['end_beats']
+    count = int((total + 1e-6) // vb)
+    intro = total - count * vb
+    if count < 1 or intro > vb:
+        raise ValueError('%s: Strophenlänge %.1f passt nicht zu %.1f Vierteln' % (song['id'], vb, total))
+    return intro, count, m
+
+
+def parse_midi_song(song, verses):
+    """Vorspiel + die ersten `verses` Strophen.
+
+    -> (noten [(beat, dauer, key, vel, ch)], gesamt_beats, strophen-starts)
+    Kanal 0 = oberste Stimme (Melodie, etwas lauter), Kanal 1 = übrige Stimmen.
+    """
+    intro, count, m = midi_song_parts(song)
+    if verses > count:
+        raise ValueError('%s: Datei hat nur %d Strophen' % (song['id'], count))
+    stop = intro + verses * song['verse_beats']
+    sel = [n for n in m['notes'] if n[0] < stop - 1e-6]
+    out = []
+    for beat, dur, key, vel in sel:
+        dur = min(dur, stop - beat)
+        # Melodie: kein gleichzeitig klingender Ton liegt höher
+        top = not any(o[2] > key and o[0] <= beat + 1e-6 < o[0] + o[1] for o in sel)
+        if top:
+            out.append((beat, dur * 0.95, key, min(127, vel + 20), 0))
+        else:
+            out.append((beat, dur * 0.95, key, max(30, vel - 10), 1))
+    starts = [0.0] + [intro + v * song['verse_beats'] for v in range(1, verses)]
+    return out, stop, starts
 
 NOTE_BASE = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
 
@@ -448,7 +586,7 @@ def build_roll(roll):
             tempo_events=[(beat, bpm, meter)], total_beats, entries=[...])
     Zeiten liegen sowohl in Schlägen (für MIDI) als auch Sekunden (für mp3) vor.
     """
-    by_id = {s['id']: s for s in SONGS}
+    by_id = {s['id']: s for s in SONGS + MIDI_SONGS}
     notes_beats = []   # (beat, dauer_beats, key, vel, ch)
     tempo_events = []  # (beat, bpm, meter)
     entries = []       # Index für die Anzeige
@@ -457,6 +595,22 @@ def build_roll(roll):
     seg_map = []       # (start_beat, start_sec, bpm) zur Umrechnung
     for song_id, verses in roll['items']:
         song = by_id[song_id]
+        if 'midi' in song:
+            # Fertiger Satz aus der Datei: Strophen samt Vorspiel unverändert
+            notes, total, starts = parse_midi_song(song, verses)
+            m = read_midi(os.path.join(ROOT, MIDI_DIR, song['midi']))
+            bpm = m['bpm']
+            tempo_events.append((beat, bpm, m['meter']))
+            seg_map.append((beat, sec, bpm))
+            for v, st in enumerate(starts):
+                entries.append(dict(title=song['title'], verse=v + 1, verses=verses,
+                                    tick=int(round((beat + st) * PPQ)),
+                                    sec=round(sec + st * 60.0 / bpm, 3)))
+            for start, dur, key, vel, ch in notes:
+                notes_beats.append((beat + start, dur, key, vel, ch))
+            beat += total + SONG_GAP_BEATS
+            sec += (total + SONG_GAP_BEATS) * 60.0 / bpm
+            continue
         notes, total, _ = parse_song(song)
         tempo_events.append((beat, song['bpm'], song['meter']))
         seg_map.append((beat, sec, song['bpm']))
@@ -599,8 +753,33 @@ def render_roll(roll, path):
     print('mp3: %s (%d KB)' % (path, os.path.getsize(path) // 1024))
 
 
+def analyze(path):
+    """Schlägt die Strophenlänge einer MIDI-Datei vor (Wiederholung der Töne)."""
+    m = read_midi(path)
+    onsets = {(round(b * 8), k) for b, _, k, _ in m['notes']}
+    total = m['end_beats']
+    found = []
+    for half in range(4, int(total) + 1):   # Kandidaten in halben Vierteln
+        p = half / 2
+        cand = [(b, k) for b, k in onsets if b + p * 8 <= total * 8]
+        if len(cand) < 10:
+            continue
+        hit = sum((b + round(p * 8), k) in onsets for b, k in cand) / len(cand)
+        found.append((hit, p))
+    found.sort(reverse=True)
+    print('%s: %.1f Viertel, %.0f bpm, Takt %d/%d' % (path, total, m['bpm'], *m['meter']))
+    for hit, p in found[:3]:
+        n = int((total + 1e-6) // p)
+        print('  verse_beats=%-6g Übereinstimmung %3.0f %%  -> %d Strophen, Vorspiel %.1f Viertel'
+              % (p, hit * 100, n, total - n * p))
+
+
 def main(argv):
     what = argv[1] if len(argv) > 1 else 'all'
+    if what == 'analyze':
+        for path in argv[2:]:
+            analyze(path)
+        return
     if what in ('soundfont', 'all'):
         build_soundfont(os.path.join(ROOT, 'assets/soundfonts/drehorgel.sf2'))
     if what in ('midi', 'all'):

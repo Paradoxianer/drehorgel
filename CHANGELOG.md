@@ -3,7 +3,11 @@
 ## 2.1.0 (in Arbeit)
 
 ### Neu
-- Neue Notenrolle mit Liedern der Heilsarmee *(in Arbeit)*
+- Neue *Heilsarmeerolle* mit vierstimmigen Sätzen aus dem Liederbuch der Heilsarmee:
+  Welch ein Jubel, welche Freude (456), Nun singet und seid froh (457),
+  Mit den Hirten will ich gehen (458), Es ist ein Ros entsprungen (462)
+- `tools/drehorgel_audio.py` liest jetzt MIDI-Dateien ein und erkennt Vorspiel und Strophen
+  (`analyze`)
 - Eigene Webseite: https://paradoxianer.github.io/drehorgel/ (mit Web-Version)
 
 ### Geändert

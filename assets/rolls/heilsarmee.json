@@ -1,0 +1,114 @@
+{
+ "id": "heilsarmee",
+ "title": "Heilsarmeerolle",
+ "ppq": 480,
+ "totalTicks": 475688,
+ "durationSec": 605.827,
+ "entries": [
+  {
+   "title": "Welch ein Jubel, welche Freude",
+   "verse": 1,
+   "verses": 3,
+   "tick": 0,
+   "sec": 0.0
+  },
+  {
+   "title": "Welch ein Jubel, welche Freude",
+   "verse": 2,
+   "verses": 3,
+   "tick": 39362,
+   "sec": 53.481
+  },
+  {
+   "title": "Welch ein Jubel, welche Freude",
+   "verse": 3,
+   "verses": 3,
+   "tick": 70802,
+   "sec": 96.198
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 1,
+   "verses": 4,
+   "tick": 103202,
+   "sec": 140.22
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 2,
+   "verses": 4,
+   "tick": 161284,
+   "sec": 212.822
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 3,
+   "verses": 4,
+   "tick": 207844,
+   "sec": 271.022
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 4,
+   "verses": 4,
+   "tick": 254404,
+   "sec": 329.222
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 1,
+   "verses": 5,
+   "tick": 301924,
+   "sec": 388.622
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 2,
+   "verses": 5,
+   "tick": 321126,
+   "sec": 412.624
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 3,
+   "verses": 5,
+   "tick": 333126,
+   "sec": 427.624
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 4,
+   "verses": 5,
+   "tick": 345126,
+   "sec": 442.624
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 5,
+   "verses": 5,
+   "tick": 357126,
+   "sec": 457.624
+  },
+  {
+   "title": "Es ist ein Ros entsprungen",
+   "verse": 1,
+   "verses": 3,
+   "tick": 370086,
+   "sec": 473.824
+  },
+  {
+   "title": "Es ist ein Ros entsprungen",
+   "verse": 2,
+   "verses": 3,
+   "tick": 408488,
+   "sec": 521.827
+  },
+  {
+   "title": "Es ist ein Ros entsprungen",
+   "verse": 3,
+   "verses": 3,
+   "tick": 441608,
+   "sec": 563.227
+  }
+ ]
+}
