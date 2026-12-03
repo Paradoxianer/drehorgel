@@ -15,7 +15,8 @@
 
 ### Geändert
 - Web-Version: Notenrollen werden als normale mp3-URL gestreamt statt als data-URI
-  geladen. Behebt, dass nach einem Rollenwechsel die alte Rolle weiterlief.
+  geladen, und jede Rolle bekommt einen frischen Player. Behebt, dass nach einem
+  Rollenwechsel die alte Rolle weiterlief.
 - Web-Version: Startbild mit Ladeanzeige, das sofort erscheint und beim ersten
   Frame der App ausgeblendet wird; `.htaccess` für Komprimierung, richtige
   MIME-Typen und Browser-Cache.

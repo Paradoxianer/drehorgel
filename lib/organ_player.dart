@@ -192,7 +192,7 @@ class MidiOrganPlayer extends _BellowsPlayer {
 /// Web/iOS: vorgerenderte mp3 der Rolle, Tempo über die Wiedergabe-
 /// geschwindigkeit (im Browser bleibt die Tonhöhe dabei gleich).
 class AudioOrganPlayer extends _BellowsPlayer {
-  final AudioPlayer _player = AudioPlayer();
+  AudioPlayer _player = AudioPlayer();
   double _speed = 0;
   double _volume = -1;
 
@@ -200,6 +200,22 @@ class AudioOrganPlayer extends _BellowsPlayer {
   Future<void> init(OrganRoll roll) async {
     await _player.setLoopMode(LoopMode.one);
     await _load(roll);
+  }
+
+  /// Frischer AudioPlayer für jede Rolle: just_audio 0.10 behält bei
+  /// setUrl/setAsset die ID seiner Playlist, und das Web-Plugin hält zu dieser
+  /// ID die alte Quelle fest -> nach einem Rollenwechsel lief sonst die
+  /// vorige Rolle weiter.
+  Future<void> _freshPlayer() async {
+    final old = _player;
+    final speed = _speed, volume = _volume;
+    _player = AudioPlayer();
+    _speed = 0;
+    _volume = -1;
+    unawaited(old.dispose());
+    await _player.setLoopMode(LoopMode.one);
+    if (speed > 0) await setSpeed(speed);
+    if (volume >= 0) await _player.setVolume(_volume = volume);
   }
 
   Future<void> _load(OrganRoll roll) async {
@@ -223,7 +239,10 @@ class AudioOrganPlayer extends _BellowsPlayer {
   }
 
   @override
-  Future<void> selectRoll(OrganRoll roll) => _load(roll);
+  Future<void> selectRoll(OrganRoll roll) async {
+    await _freshPlayer();
+    await _load(roll);
+  }
 
   @override
   Future<void> startPlayback() async {
