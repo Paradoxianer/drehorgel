@@ -13,7 +13,8 @@ das gilt für Melodie, Text-Titel **und** das MIDI-Arrangement selbst.
    `python3 tools/drehorgel_audio.py analyze tools/midi/heilsarmee/<datei>.mid`
    – der erste Vorschlag mit ~100 % Übereinstimmung ist meist richtig.
 3. In `tools/drehorgel_audio.py` unter `MIDI_SONGS` eintragen und in `ROLLS`
-   bei der Heilsarmeerolle (oder einer neuen Rolle) mit Strophenzahl einreihen.
+   mit Strophenzahl einreihen: Weihnachtslieder auf die Weihnachtsrolle, alle
+   anderen auf die Heilsarmeerolle (die bewusst keine Weihnachtslieder hat).
 4. `python3 tools/drehorgel_audio.py midi` und `… mp3` ausführen.
 
 Erwarteter Aufbau der Dateien: kurzes Vorspiel, danach alle Strophen gleich lang

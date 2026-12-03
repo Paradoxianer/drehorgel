@@ -2,8 +2,8 @@
  "id": "weihnachten",
  "title": "Weihnachtsrolle",
  "ppq": 480,
- "totalTicks": 305280,
- "durationSec": 329.686,
+ "totalTicks": 780968,
+ "durationSec": 935.513,
  "entries": [
   {
    "title": "Stille Nacht",
@@ -95,6 +95,111 @@
    "verses": 2,
    "tick": 281280,
    "sec": 304.686
+  },
+  {
+   "title": "Welch ein Jubel, welche Freude",
+   "verse": 1,
+   "verses": 3,
+   "tick": 305280,
+   "sec": 329.686
+  },
+  {
+   "title": "Welch ein Jubel, welche Freude",
+   "verse": 2,
+   "verses": 3,
+   "tick": 344642,
+   "sec": 383.167
+  },
+  {
+   "title": "Welch ein Jubel, welche Freude",
+   "verse": 3,
+   "verses": 3,
+   "tick": 376082,
+   "sec": 425.884
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 1,
+   "verses": 4,
+   "tick": 408482,
+   "sec": 469.906
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 2,
+   "verses": 4,
+   "tick": 466564,
+   "sec": 542.508
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 3,
+   "verses": 4,
+   "tick": 513124,
+   "sec": 600.708
+  },
+  {
+   "title": "Nun singet und seid froh",
+   "verse": 4,
+   "verses": 4,
+   "tick": 559684,
+   "sec": 658.908
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 1,
+   "verses": 5,
+   "tick": 607204,
+   "sec": 718.308
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 2,
+   "verses": 5,
+   "tick": 626406,
+   "sec": 742.311
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 3,
+   "verses": 5,
+   "tick": 638406,
+   "sec": 757.311
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 4,
+   "verses": 5,
+   "tick": 650406,
+   "sec": 772.311
+  },
+  {
+   "title": "Mit den Hirten will ich gehen",
+   "verse": 5,
+   "verses": 5,
+   "tick": 662406,
+   "sec": 787.311
+  },
+  {
+   "title": "Es ist ein Ros entsprungen",
+   "verse": 1,
+   "verses": 3,
+   "tick": 675366,
+   "sec": 803.511
+  },
+  {
+   "title": "Es ist ein Ros entsprungen",
+   "verse": 2,
+   "verses": 3,
+   "tick": 713768,
+   "sec": 851.513
+  },
+  {
+   "title": "Es ist ein Ros entsprungen",
+   "verse": 3,
+   "verses": 3,
+   "tick": 746888,
+   "sec": 892.913
   }
  ]
 }

@@ -3,9 +3,11 @@
 ## 2.1.0 (in Arbeit)
 
 ### Neu
-- Neue *Heilsarmeerolle* mit vierstimmigen Sätzen aus dem Liederbuch der Heilsarmee:
-  Welch ein Jubel, welche Freude (456), Nun singet und seid froh (457),
+- Die *Weihnachtsrolle* enthält zusätzlich vierstimmige Sätze aus dem Liederbuch der
+  Heilsarmee: Welch ein Jubel, welche Freude (456), Nun singet und seid froh (457),
   Mit den Hirten will ich gehen (458), Es ist ein Ros entsprungen (462)
+- Neue *Heilsarmeerolle* mit Liedern der Heilsarmee (ohne Weihnachtslieder):
+  Storm the Forts of Darkness
 - `tools/drehorgel_audio.py` liest jetzt MIDI-Dateien ein und erkennt Vorspiel und Strophen
   (`analyze`)
 - Eigene Webseite: https://paradoxianer.github.io/drehorgel/ (mit Web-Version)

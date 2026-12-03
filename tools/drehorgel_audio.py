@@ -312,13 +312,17 @@ SONGS = [
 ROLLS = [
     dict(id='weihnachten', title='Weihnachtsrolle',
          items=[('stille_nacht', 3), ('we_wish_you', 3), ('o_tannenbaum', 3),
-                ('jingle_bells', 2), ('morgen_kommt', 2)]),
+                ('jingle_bells', 2), ('morgen_kommt', 2),
+                # Weihnachtslieder aus dem Liederbuch der Heilsarmee
+                ('ha456', 3), ('ha457', 4), ('ha458', 5), ('ha462', 3)]),
     dict(id='standard', title='Standardrolle',
          items=[('amazing_grace', 3), ('when_the_saints', 3),
                 ('ode_an_die_freude', 2), ('michael_row', 3)]),
-    # Sätze aus dem Liederbuch der Heilsarmee (Nutzungsrechte laut Matthias Lindner geklärt)
+    # Lieder der Heilsarmee, bewusst ohne Weihnachtslieder (die stehen auf der
+    # Weihnachtsrolle). Nutzungsrechte laut Matthias Lindner geklärt.
+    # Geplant: O Meer voller Liebe (Gründerlied), 105, 194, 437 – MIDIs fehlen noch.
     dict(id='heilsarmee', title='Heilsarmeerolle',
-         items=[('ha456', 3), ('ha457', 4), ('ha458', 5), ('ha462', 3)]),
+         items=[('storm_forts', 1)]),
 ]
 SONG_GAP_BEATS = 2
 
@@ -338,6 +342,9 @@ MIDI_SONGS = [
          midi='458_mit_den_hirten.mid', verse_beats=25),
     dict(id='ha462', title='Es ist ein Ros entsprungen', number=462,
          midi='462_es_ist_ein_ros.mid', verse_beats=69),
+    # Englisches Original, gemeinfrei; Datei enthält eine Strophe ohne Vorspiel.
+    dict(id='storm_forts', title='Storm the Forts of Darkness', number=None,
+         midi='storm_the_forts_of_darkness.mid', verse_beats=127),
 ]
 
 
